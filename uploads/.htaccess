@@ -1,0 +1,8 @@
+# Deny direct PHP execution inside uploads. Only static files served.
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+# Prevent script execution via .htaccess itself
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
